@@ -106,6 +106,79 @@ export default function Home() {
           </ul>
         </section>
 
+        {/* Project: Linkage Steering Demonstrator */}
+        <section className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                Linkage Steering Demonstrator
+              </h2>
+              <span className="text-xs font-semibold px-3 py-1 rounded-full bg-zinc-950 text-zinc-400 border border-zinc-700">
+                UofT Design Project
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2 pt-1">
+              {["SolidWorks", "Motion Study", "Linkage Kinematics", "Parametric Design", "FDM 3D Printing"].map((tag) => (
+                <span
+                  key={tag}
+                  className="text-xs font-medium px-2.5 py-1 rounded bg-zinc-800 text-zinc-300 border border-zinc-700"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Motion study + exploded view */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-zinc-950 border border-zinc-800 rounded-xl overflow-hidden p-3 flex flex-col items-center">
+              <video
+                src="/videos/steering-motion.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-52 object-contain rounded-lg bg-zinc-900"
+              />
+              <span className="text-xs text-zinc-400 mt-2">
+                SOLIDWORKS Motion Study (Lock to Lock)
+              </span>
+            </div>
+            <div className="bg-zinc-950 border border-zinc-800 rounded-xl overflow-hidden p-3 flex flex-col items-center">
+              <div className="relative w-full h-52">
+                <Image
+                  src="/images/steeringExplodedView.jpg"
+                  alt="Master exploded view drawing of the steering demonstrator with frame, rack and pinion, front and back corners, and steering assembly"
+                  fill
+                  className="object-contain rounded-lg"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              </div>
+              <span className="text-xs text-zinc-400 mt-2">
+                Master Exploded View with BOM
+              </span>
+            </div>
+          </div>
+
+          <ul className="list-disc list-outside ml-5 space-y-3 text-zinc-300 leading-relaxed">
+            <li>
+              Designed an educational desktop car (150 mm track, 400 mm wheelbase) that demonstrates Ackermann, parallel, and anti-Ackermann steering geometries on one rack-and-pinion chassis.
+            </li>
+            <li>
+              Derived tie-rod lengths (30.8 / 37.0 / 43.2 mm) and steering-arm geometry by solving the four-bar linkage kinematics analytically, sizing 14.92 mm of rack travel for a 36° maximum inner-wheel angle with margin before the linkage jams.
+            </li>
+            <li>
+              Modeled the full 94-part parametric SOLIDWORKS assembly using a global-variables file and configurations, verified lock-to-lock motion with a motion study, and resolved every design interference out of 211 detected.
+            </li>
+            <li>
+              Designed for FDM printing and assembly with a single 0.2 mm fit clearance on printed bores, lead-in chamfers, standardized M5 T-nut joints, and Ø8 mm shoulder-screw pivots, keeping the estimated cost at ~$220 CAD against a $500 budget.
+            </li>
+            <li>
+              Prepared ANSI-standard drawings, including a master exploded view and bill of materials organized into frame, corner, rack-and-pinion, and steering sub-assemblies.
+            </li>
+          </ul>
+        </section>
+
         {/* Project 1 */}
         <section className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
           <div className="space-y-2">
